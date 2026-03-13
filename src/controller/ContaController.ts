@@ -4,44 +4,91 @@ import { colors } from "../util/Colors";
 
 export class ContaController implements ContaRepository{
     
-    
     private listaContas: Array<Conta> = new Array<Conta>();
-    
     
     numero: number = 0;
 
     procurarPorNumero(numero: number): void {
-        throw new Error("Method not implemented.");
+
+        let conta = this.buscarNaCollection(numero);
+
+        if(conta != null){
+            conta.visualizar();
+        }else{
+            console.log("\nA Conta número: " + numero + " não foi encontrada!");
+        }
+
     }
+
     listarTodas(): void {
         for (let conta of this.listaContas){
             conta.visualizar();
         };
-
     }
+
     cadastrar(conta: Conta): void {
        this.listaContas.push(conta);
        console.log(colors.fg.green, "\nA conta Numero: " + conta.numero +
-                "Foi criada com sucesso!", colors.reset);
+                " foi criada com sucesso!", colors.reset);
     }
+
     atualizar(conta: Conta): void {
-        throw new Error("Method not implemented.");
+
+        let buscaConta = this.buscarNaCollection(conta.numero);
+
+        if(buscaConta != null){
+
+            this.listaContas[this.listaContas.indexOf(buscaConta)] = conta;
+
+            console.log("\nA Conta número: " + conta.numero + " foi atualizada com sucesso!");
+
+        }else{
+            console.log("\nA Conta número: " + conta.numero + " não foi encontrada!");
+        }
+
     }
+
     deletar(numero: number): void {
-        throw new Error("Method not implemented.");
+
+        let conta = this.buscarNaCollection(numero);
+
+        if(conta != null){
+
+            this.listaContas.splice(this.listaContas.indexOf(conta),1);
+
+            console.log("\nA Conta número: " + numero + " foi deletada com sucesso!");
+
+        }else{
+            console.log("\nA Conta número: " + numero + " não foi encontrada!");
+        }
+
     }
+
     sacar(numero: number, valor: number): void {
         throw new Error("Method not implemented.");
     }
+
     depositar(numero: number, valor: number): void {
         throw new Error("Method not implemented.");
     }
+
     transferir(numeroOrigem: number, numeroDestino: number, valor: number): void {
         throw new Error("Method not implemented.");
     }
 
     public gerarNumero(): number{
         return ++ this.numero;
+    }
+
+    public buscarNaCollection(numero: number): Conta | null {
+
+        for(let conta of this.listaContas){
+            if(conta.numero === numero){
+                return conta;
+            }
+        }
+
+        return null;
     }
 
 }
